@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useAdmin } from '../../context/AdminContext';
+import { useState } from "react";
+import { useAdmin } from "../../context/AdminContext";
 
 const AdminLogin = () => {
   const { login } = useAdmin();
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -19,12 +19,12 @@ const AdminLogin = () => {
       const result = await login(formData.email, formData.password);
       if (result.success) {
         // Redirect to admin dashboard
-        window.location.hash = 'admin-dashboard';
+        window.location.hash = "admin-dashboard";
       } else {
-        setError(result.message || 'Login failed');
+        setError(result.message || "Login failed");
       }
     } catch (err) {
-      setError(err.message || 'Login failed');
+      setError(err.message || "Login failed");
     } finally {
       setLoading(false);
     }
@@ -45,9 +45,7 @@ const AdminLogin = () => {
             <h1 className="text-3xl font-bold text-gray-800 mb-2">
               Admin Login
             </h1>
-            <p className="text-gray-600">
-              ग्रामपंचायत व्यवस्थापन पॅनल
-            </p>
+            <p className="text-gray-600">ग्रामपंचायत व्यवस्थापन पॅनल</p>
           </div>
 
           {error && (
@@ -58,7 +56,10 @@ const AdminLogin = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="email" className="block text-gray-700 font-medium mb-2">
+              <label
+                htmlFor="email"
+                className="block text-gray-700 font-medium mb-2"
+              >
                 Email
               </label>
               <input
@@ -68,13 +69,16 @@ const AdminLogin = () => {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-500"
                 placeholder="admin@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-gray-700 font-medium mb-2">
+              <label
+                htmlFor="password"
+                className="block text-gray-700 font-medium mb-2"
+              >
                 Password
               </label>
               <input
@@ -84,7 +88,7 @@ const AdminLogin = () => {
                 value={formData.password}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-500"
                 placeholder="••••••••"
               />
             </div>
@@ -94,7 +98,7 @@ const AdminLogin = () => {
               disabled={loading}
               className="w-full bg-blue-600 text-white py-3 px-6 rounded-md font-semibold hover:bg-blue-700 transition duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
             >
-              {loading ? 'Login होत आहे...' : 'Login'}
+              {loading ? "Login होत आहे..." : "Login"}
             </button>
           </form>
         </div>
@@ -104,4 +108,3 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
-
