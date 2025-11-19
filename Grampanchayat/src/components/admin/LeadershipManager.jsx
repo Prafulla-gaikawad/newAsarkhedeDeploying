@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { useAdmin } from '../../context/AdminContext';
-import { hasPermission, PERMISSIONS } from '../../utils/permissions';
-import api from '../../config/api';
+import { useState, useEffect } from "react";
+import { useAdmin } from "../../context/AdminContext";
+import { hasPermission, PERMISSIONS } from "../../utils/permissions";
+import api from "../../config/api";
 
 const LeadershipManager = () => {
   const { admin } = useAdmin();
@@ -10,11 +10,11 @@ const LeadershipManager = () => {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
-    name: { en: '', mr: '', hi: '' },
-    role: { en: '', mr: '', hi: '' },
-    village: { en: '', mr: '', hi: '' },
-    description: { en: '', mr: '', hi: '' },
-    contact: '',
+    name: { en: "", mr: "", hi: "" },
+    role: { en: "", mr: "", hi: "" },
+    village: { en: "", mr: "", hi: "" },
+    description: { en: "", mr: "", hi: "" },
+    contact: "",
     isSarpanch: false,
     order: 0,
   });
@@ -32,7 +32,7 @@ const LeadershipManager = () => {
         setOfficials(response.officials);
       }
     } catch (error) {
-      console.error('Error fetching officials:', error);
+      console.error("Error fetching officials:", error);
     } finally {
       setLoading(false);
     }
@@ -40,7 +40,7 @@ const LeadershipManager = () => {
 
   const handleInputChange = (field, value, lang = null) => {
     setFormData((prev) => {
-      if (lang && ['name', 'role', 'village', 'description'].includes(field)) {
+      if (lang && ["name", "role", "village", "description"].includes(field)) {
         return {
           ...prev,
           [field]: {
@@ -62,23 +62,36 @@ const LeadershipManager = () => {
 
     setUploadingImage(true);
     try {
-      const component = formData.isSarpanch ? 'leadership-sarpanch' : 'leadership-team';
+      const component = formData.isSarpanch
+        ? "leadership-sarpanch"
+        : "leadership-team";
       const category = formData.isSarpanch ? null : formData.role.mr;
-      
-      const response = await api.admin.uploadImage(file, component, category, 'Official photo', formData.order);
+
+      const response = await api.admin.uploadImage(
+        file,
+        component,
+        category,
+        "Official photo",
+        formData.order
+      );
       if (response.success) {
         if (officialId) {
           // Update existing official with new image
-          await api.admin.updateOfficial(officialId, { imageId: response.imageId });
+          await api.admin.updateOfficial(officialId, {
+            imageId: response.imageId,
+          });
           fetchOfficials();
         } else {
           // Store imageId for new official
           setFormData((prev) => ({ ...prev, imageId: response.imageId }));
         }
-        setMessage({ type: 'success', text: 'Image uploaded successfully!' });
+        setMessage({ type: "success", text: "Image uploaded successfully!" });
       }
     } catch (error) {
-      setMessage({ type: 'error', text: error.message || 'Image upload failed' });
+      setMessage({
+        type: "error",
+        text: error.message || "Image upload failed",
+      });
     } finally {
       setUploadingImage(false);
     }
@@ -86,11 +99,11 @@ const LeadershipManager = () => {
 
   const handleEdit = (official) => {
     setFormData({
-      name: official.name || { en: '', mr: '', hi: '' },
-      role: official.role || { en: '', mr: '', hi: '' },
-      village: official.village || { en: '', mr: '', hi: '' },
-      description: official.description || { en: '', mr: '', hi: '' },
-      contact: official.contact || '',
+      name: official.name || { en: "", mr: "", hi: "" },
+      role: official.role || { en: "", mr: "", hi: "" },
+      village: official.village || { en: "", mr: "", hi: "" },
+      description: official.description || { en: "", mr: "", hi: "" },
+      contact: official.contact || "",
       isSarpanch: official.isSarpanch || false,
       order: official.order || 0,
       imageId: official.imageId,
@@ -100,14 +113,15 @@ const LeadershipManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this official?')) return;
+    if (!window.confirm("Are you sure you want to delete this official?"))
+      return;
 
     try {
       await api.admin.deleteOfficial(id);
-      setMessage({ type: 'success', text: 'Official deleted successfully!' });
+      setMessage({ type: "success", text: "Official deleted successfully!" });
       fetchOfficials();
     } catch (error) {
-      setMessage({ type: 'error', text: error.message || 'Delete failed' });
+      setMessage({ type: "error", text: error.message || "Delete failed" });
     }
   };
 
@@ -118,25 +132,25 @@ const LeadershipManager = () => {
     try {
       if (editingId) {
         await api.admin.updateOfficial(editingId, formData);
-        setMessage({ type: 'success', text: 'Official updated successfully!' });
+        setMessage({ type: "success", text: "Official updated successfully!" });
       } else {
         await api.admin.createOfficial(formData);
-        setMessage({ type: 'success', text: 'Official created successfully!' });
+        setMessage({ type: "success", text: "Official created successfully!" });
       }
       setShowForm(false);
       setEditingId(null);
       setFormData({
-        name: { en: '', mr: '', hi: '' },
-        role: { en: '', mr: '', hi: '' },
-        village: { en: '', mr: '', hi: '' },
-        description: { en: '', mr: '', hi: '' },
-        contact: '',
+        name: { en: "", mr: "", hi: "" },
+        role: { en: "", mr: "", hi: "" },
+        village: { en: "", mr: "", hi: "" },
+        description: { en: "", mr: "", hi: "" },
+        contact: "",
         isSarpanch: false,
         order: 0,
       });
       fetchOfficials();
     } catch (error) {
-      setMessage({ type: 'error', text: error.message || 'Operation failed' });
+      setMessage({ type: "error", text: error.message || "Operation failed" });
     }
   };
 
@@ -148,33 +162,39 @@ const LeadershipManager = () => {
   if (!hasPermission(admin, PERMISSIONS.MANAGE_LEADERSHIP)) {
     return (
       <div className="text-center py-8">
-        <p className="text-red-600">You don't have permission to manage Leadership.</p>
+        <p className="text-red-600">
+          You don't have permission to manage Leadership.
+        </p>
       </div>
     );
   }
 
   const sarpanch = officials.find((o) => o.isSarpanch);
-  const teamMembers = officials.filter((o) => !o.isSarpanch).sort((a, b) => a.order - b.order);
+  const teamMembers = officials
+    .filter((o) => !o.isSarpanch)
+    .sort((a, b) => a.order - b.order);
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold text-gray-800">Leadership Management</h2>
+        <h2 className="text-2xl font-bold text-gray-800">
+          Leadership Management
+        </h2>
         {hasPermission(admin, PERMISSIONS.MANAGE_LEADERSHIP) && (
           <button
-          onClick={() => {
-            setShowForm(true);
-            setEditingId(null);
-            setFormData({
-              name: { en: '', mr: '', hi: '' },
-              role: { en: '', mr: '', hi: '' },
-              village: { en: '', mr: '', hi: '' },
-              description: { en: '', mr: '', hi: '' },
-              contact: '',
-              isSarpanch: false,
-              order: 0,
-            });
-          }}
+            onClick={() => {
+              setShowForm(true);
+              setEditingId(null);
+              setFormData({
+                name: { en: "", mr: "", hi: "" },
+                role: { en: "", mr: "", hi: "" },
+                village: { en: "", mr: "", hi: "" },
+                description: { en: "", mr: "", hi: "" },
+                contact: "",
+                isSarpanch: false,
+                order: 0,
+              });
+            }}
             className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
           >
             + Add Official
@@ -185,9 +205,9 @@ const LeadershipManager = () => {
       {message && (
         <div
           className={`p-4 rounded-md ${
-            message.type === 'success'
-              ? 'bg-green-50 text-green-700 border border-green-200'
-              : 'bg-red-50 text-red-700 border border-red-200'
+            message.type === "success"
+              ? "bg-green-50 text-green-700 border border-green-200"
+              : "bg-red-50 text-red-700 border border-red-200"
           }`}
         >
           {message.text}
@@ -200,7 +220,7 @@ const LeadershipManager = () => {
           <div className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-bold">
-                {editingId ? 'Edit Official' : 'Add New Official'}
+                {editingId ? "Edit Official" : "Add New Official"}
               </h3>
               <button
                 onClick={() => {
@@ -219,7 +239,9 @@ const LeadershipManager = () => {
                   <input
                     type="checkbox"
                     checked={formData.isSarpanch}
-                    onChange={(e) => handleInputChange('isSarpanch', e.target.checked)}
+                    onChange={(e) =>
+                      handleInputChange("isSarpanch", e.target.checked)
+                    }
                     className="mr-2"
                   />
                   <span className="font-medium">Is Sarpanch?</span>
@@ -229,14 +251,16 @@ const LeadershipManager = () => {
               {/* Name */}
               <div className="border rounded-lg p-4">
                 <h4 className="font-semibold mb-2">Name</h4>
-                {['en', 'mr', 'hi'].map((lang) => (
+                {["en", "mr", "hi"].map((lang) => (
                   <input
                     key={lang}
                     type="text"
-                    value={formData.name[lang] || ''}
-                    onChange={(e) => handleInputChange('name', e.target.value, lang)}
+                    value={formData.name[lang] || ""}
+                    onChange={(e) =>
+                      handleInputChange("name", e.target.value, lang)
+                    }
                     placeholder={`Name (${lang})`}
-                    className="w-full px-3 py-2 border rounded-md mb-2"
+                    className="w-full px-3 py-2 border rounded-md mb-2 text-gray-900 placeholder-gray-500"
                     required
                   />
                 ))}
@@ -245,14 +269,16 @@ const LeadershipManager = () => {
               {/* Role */}
               <div className="border rounded-lg p-4">
                 <h4 className="font-semibold mb-2">Role</h4>
-                {['en', 'mr', 'hi'].map((lang) => (
+                {["en", "mr", "hi"].map((lang) => (
                   <input
                     key={lang}
                     type="text"
-                    value={formData.role[lang] || ''}
-                    onChange={(e) => handleInputChange('role', e.target.value, lang)}
+                    value={formData.role[lang] || ""}
+                    onChange={(e) =>
+                      handleInputChange("role", e.target.value, lang)
+                    }
                     placeholder={`Role (${lang})`}
-                    className="w-full px-3 py-2 border rounded-md mb-2"
+                    className="w-full px-3 py-2 border rounded-md mb-2 text-gray-900 placeholder-gray-500"
                     required
                   />
                 ))}
@@ -273,9 +299,9 @@ const LeadershipManager = () => {
               <input
                 type="tel"
                 value={formData.contact}
-                onChange={(e) => handleInputChange('contact', e.target.value)}
+                onChange={(e) => handleInputChange("contact", e.target.value)}
                 placeholder="Contact Number"
-                className="w-full px-3 py-2 border rounded-md"
+                className="w-full px-3 py-2 border rounded-md text-gray-900 placeholder-gray-500"
               />
 
               {/* Order (for team members) */}
@@ -283,9 +309,11 @@ const LeadershipManager = () => {
                 <input
                   type="number"
                   value={formData.order}
-                  onChange={(e) => handleInputChange('order', parseInt(e.target.value))}
+                  onChange={(e) =>
+                    handleInputChange("order", parseInt(e.target.value))
+                  }
                   placeholder="Order (for sorting)"
-                  className="w-full px-3 py-2 border rounded-md"
+                  className="w-full px-3 py-2 border rounded-md text-gray-900 placeholder-gray-500"
                 />
               )}
 
@@ -304,7 +332,7 @@ const LeadershipManager = () => {
                   type="submit"
                   className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                 >
-                  {editingId ? 'Update' : 'Create'}
+                  {editingId ? "Update" : "Create"}
                 </button>
               </div>
             </form>
@@ -318,11 +346,19 @@ const LeadershipManager = () => {
           <h3 className="text-lg font-semibold mb-4">Sarpanch</h3>
           <div className="flex items-center gap-4">
             {sarpanch.imageUrl && (
-              <img src={sarpanch.imageUrl} alt="Sarpanch" className="w-24 h-24 object-cover rounded-lg" />
+              <img
+                src={sarpanch.imageUrl}
+                alt="Sarpanch"
+                className="w-24 h-24 object-cover rounded-lg"
+              />
             )}
             <div className="flex-1">
-              <p className="font-semibold">{sarpanch.name?.mr || sarpanch.name?.en}</p>
-              <p className="text-sm text-gray-600">{sarpanch.role?.mr || sarpanch.role?.en}</p>
+              <p className="font-semibold">
+                {sarpanch.name?.mr || sarpanch.name?.en}
+              </p>
+              <p className="text-sm text-gray-600">
+                {sarpanch.role?.mr || sarpanch.role?.en}
+              </p>
             </div>
             <div className="flex gap-2">
               <button
@@ -341,13 +377,24 @@ const LeadershipManager = () => {
         <h3 className="text-lg font-semibold mb-4">Team Members</h3>
         <div className="space-y-3">
           {teamMembers.map((member) => (
-            <div key={member.id} className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+            <div
+              key={member.id}
+              className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg"
+            >
               {member.imageUrl && (
-                <img src={member.imageUrl} alt="Member" className="w-16 h-16 object-cover rounded-lg" />
+                <img
+                  src={member.imageUrl}
+                  alt="Member"
+                  className="w-16 h-16 object-cover rounded-lg"
+                />
               )}
               <div className="flex-1">
-                <p className="font-semibold">{member.name?.mr || member.name?.en}</p>
-                <p className="text-sm text-gray-600">{member.role?.mr || member.role?.en}</p>
+                <p className="font-semibold">
+                  {member.name?.mr || member.name?.en}
+                </p>
+                <p className="text-sm text-gray-600">
+                  {member.role?.mr || member.role?.en}
+                </p>
               </div>
               <div className="flex gap-2">
                 <button
@@ -366,7 +413,9 @@ const LeadershipManager = () => {
             </div>
           ))}
           {teamMembers.length === 0 && (
-            <p className="text-gray-500 text-center py-4">No team members added yet</p>
+            <p className="text-gray-500 text-center py-4">
+              No team members added yet
+            </p>
           )}
         </div>
       </div>
@@ -375,4 +424,3 @@ const LeadershipManager = () => {
 };
 
 export default LeadershipManager;
-
